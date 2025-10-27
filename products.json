@@ -10,161 +10,140 @@
     "id": 2,
     "name": "Риба з овочами гриль",
     "price": 500,
-    "img": "images/prod2.svg",
+    "img": "images/prod8.svg",
     "desc": "Свіжа риба на грилі з овочами."
   },
   {
     "id": 3,
     "name": "Овочі гриль",
     "price": 250,
-    "img": "images/prod3.svg",
+    "img": "images/prod15.svg",
     "desc": "Набір сезонних овочів, запечених на грилі."
   },
   {
     "id": 4,
     "name": "Бургер \"Чікен & Фрі\"",
     "price": 350,
-    "img": "images/prod4.svg",
+    "img": "images/prod2.svg",
     "desc": "Курячий бургер з картоплею фрі."
   },
   {
     "id": 5,
     "name": "Бургер \"Біф & Фрі\"",
     "price": 350,
-    "img": "images/prod5.svg",
+    "img": "images/prod9.svg",
     "desc": "Яловичий бургер з сиром і картоплею."
   },
   {
     "id": 6,
     "name": "Бургер з беконом і цибулеві кільця",
     "price": 500,
-    "img": "images/prod6.svg",
+    "img": "images/prod16.svg",
     "desc": "Бургер з хрустким беконом та кільцями."
   },
   {
     "id": 7,
     "name": "Піца три перці",
     "price": 300,
-    "img": "images/prod7.svg",
+    "img": "images/prod3.svg",
     "desc": "Піца з трьома видами перцю."
   },
   {
     "id": 8,
     "name": "Піца пепероні",
     "price": 300,
-    "img": "images/prod8.svg",
+    "img": "images/prod10.svg",
     "desc": "Класична пепероні з хрусткою скоринкою."
   },
   {
     "id": 9,
     "name": "Піца м'ясна",
     "price": 300,
-    "img": "images/prod9.svg",
+    "img": "images/prod17.svg",
     "desc": "Піца з кількома видами м'яса."
   },
   {
     "id": 10,
-    "name": "Пінкі коктейль",
+    "name": "Пікмі коктейль",
     "price": 300,
-    "img": "images/prod10.svg",
+    "img": "images/prod4.svg",
     "desc": "Солодкий коктейль з ягодами."
   },
   {
     "id": 11,
-    "name": "Секрет Чітила",
+    "name": "Секрет Чімина",
     "price": 300,
     "img": "images/prod11.svg",
     "desc": "Авторський напій від шефа."
   },
   {
     "id": 12,
-    "name": "Коктейль «синя бомба»",
+    "name": "Сігма бой",
     "price": 300,
-    "img": "images/prod12.svg",
+    "img": "images/prod18.svg",
     "desc": "Освіжаючий блакитний коктейль."
   },
   {
     "id": 13,
     "name": "Салат 'Цезар'",
     "price": 250,
-    "img": "images/prod13.svg",
+    "img": "images/prod5.svg",
     "desc": "Класичний цезар з куркою."
   },
   {
     "id": 14,
     "name": "Салат 'Садовий'",
     "price": 250,
-    "img": "images/prod14.svg",
+    "img": "images/prod12.svg",
     "desc": "Свіжі овочі, соус на вибір."
   },
   {
     "id": 15,
     "name": "Салат 'Версаль'",
     "price": 250,
-    "img": "images/prod15.svg",
-    "desc": "Легкий салат з горіхами і сиром."
+    "img": "images/prod19.svg",
+    "desc": "Легкий салат з овочами."
   },
   {
     "id": 16,
-    "name": "Паста 'Цезар'",
+    "name": "Паста з морепродуктами",
     "price": 250,
-    "img": "images/prod16.svg",
-    "desc": "Паста з соусом цезар."
+    "img": "images/prod6.svg",
+    "desc": "Паста з креветками."
   },
   {
     "id": 17,
     "name": "Паста 'Домашня'",
     "price": 250,
-    "img": "images/prod17.svg",
+    "img": "images/prod13.svg",
     "desc": "Паста з томатним соусом і базиліком."
   },
   {
     "id": 18,
-    "name": "Паста 'Удон'",
+    "name": "Паста з сиром чеддер",
     "price": 250,
-    "img": "images/prod18.svg",
-    "desc": "Японський стиль удон з овочами."
+    "img": "images/prod20.svg",
+    "desc": "Паста з сиром чеддер і зеленю."
   },
   {
     "id": 19,
-    "name": "М'ясо з овочами гриль (мале)",
+    "name": "Десерт кохання",
     "price": 200,
-    "img": "images/prod19.svg",
-    "desc": "Менша порція м'яса з овочами."
+    "img": "images/prod21.svg",
+    "desc": "Шоколадний десерт з грецькими горіхами "
   },
   {
     "id": 20,
-    "name": "М'ясо з овочами гриль (Мінімал)",
+    "name": "Десерт 'Темна ніч'",
     "price": 200,
-    "img": "images/prod20.svg",
-    "desc": "Міні-порція для легкої закуски."
+    "img": "images/prod7.svg",
+    "desc": "Шоколадний фондан з полуницею."
   },
   {
     "id": 21,
     "name": "Десерт шоколадний",
     "price": 200,
-    "img": "https://i.pinimg.com/736x/88/7c/88/887c8855c08ec840ff159752f659e3cc.jpg",
-    "desc": "Шоколадний десерт зі збитими вершками."
-  },
-  {
-    "id": 22,
-    "name": "Піца маленька",
-    "price": 200,
-    "img": "images/prod22.svg",
-    "desc": "Міні-піца для однієї особи."
-  },
-  {
-    "id": 23,
-    "name": "Напій 'Світлий'",
-    "price": 200,
-    "img": "images/prod23.svg",
-    "desc": "Освіжаючий напій з лимоном."
-  },
-  {
-    "id": 24,
-    "name": "Напій 'Енергетик'",
-    "price": 200,
-    "img": "images/prod24.svg",
-    "desc": "Імпровізований енергетичний коктейль."
-  }
-]
+    "img": "images/prod14.svg",
+    "desc": "Шоколадний бісквіт з полуницею."
+  } ]
+ 
