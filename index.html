@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YumYum — Доставка їжі</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">YumYum</div>
+    <nav class="main-nav">
+      <a href="#">Меню</a>
+      <a href="#">Доставка</a>
+      <a href="#">Контакти</a>
+    </nav>
+    <div class="actions">
+      <button id="aiBtn" class="icon">ШІ</button>
+      <a href="https://t.me/Smachnooo_bot" target="_blank" class="icon">Telegram</a>
+      <button id="cartBtn" class="icon">Кошик <span id="cartCount">0</span></button>
+      <button id="authBtn" class="auth">Увійти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Голодний? Ми вже на шляху!</h1>
+        <p>Свіжі страви, швидка доставка і смак, який не потребує фільтрів.</p>
+        <button id="menuBtn" class="primary">Меню</button>
+      </div>
+      <div class="hero-right">
+        <img src="images/hero.svg" alt="hero" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Популярне</h2>
+      <div id="popular" class="products-grid"></div>
+    </section>
+
+    <section>
+      <h2>Всі категорії</h2>
+      <div id="products" class="products-grid"></div>
+      <div style="text-align:center;margin:30px 0;">
+        <button id="toMenu" class="primary">До меню</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="closeProduct">&times;</button>
+      <img id="modalImg" src="" alt="product" />
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-row">
+        <div class="price" id="modalPrice"></div>
+        <div>
+          <button id="addToCart" class="primary">Додати в кошик</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="closeCart">&times;</button>
+      <h3>Кошик</h3>
+      <div id="cartItems"></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><button id="exportOrders" class="primary">Експорт замовлень (JSON)</button><button id="clearOrders" class="icon">Очистити збережені</button></div>
+  <div class="cart-footer">
+        <div>Всього: <span id="cartTotal">0</span> ₴</div>
+        <div>
+          <button id="checkoutBtn" class="primary">Оплатити</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="closeAuth">&times;</button>
+      <h3 id="authTitle">Вхід / Реєстрація</h3>
+      <div id="authForms">
+        <form id="loginForm" class="auth-form">
+          <input type="text" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPass" placeholder="Пароль" required />
+          <button type="submit" class="primary">Увійти</button>
+        </form>
+
+        <form id="registerForm" class="auth-form">
+          <input type="text" id="regName" placeholder="Ім'я" required />
+          <input type="text" id="regEmail" placeholder="Email" required />
+          <input type="password" id="regPass" placeholder="Пароль" required />
+          <button type="submit" class="primary">Зареєструватись</button>
+        </form>
+      </div>
+      <div id="authMessage" class="small"></div>
+    </div>
+  </div>
+
+  <!-- AI modal -->
+  <div id="aiModal" class="modal">
+    <div class="modal-content">
+      <button class="close" id="closeAI">&times;</button>
+      <h3>Штучний інтелект YumYum</h3>
+      <div id="aiChat" class="ai-chat"></div>
+      <form id="aiForm" class="ai-form">
+        <input id="aiInput" placeholder="Запитай про страву або замовлення..." />
+        <button class="primary">Запитати</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>© 2025 YUMYUM</div>
+    <div>Підписатися на розсилку:
+      <input id="subEmail" placeholder="Email" /> <button id="subBtn">Підписатися</button>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
