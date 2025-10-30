@@ -29,7 +29,7 @@ export interface Order {
   address: string;
   status: 'pending' | 'processing' | 'delivered' | 'cancelled';
   createdAt: string;
-  paymentMethod?: 'google_pay' | 'apple_pay' | 'cash_on_delivery';
+  paymentMethod?: 'cash_on_delivery' | 'card_on_delivery';
 }
 
 export interface AuthState {

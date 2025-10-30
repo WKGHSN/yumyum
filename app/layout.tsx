@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: 'YumYum - Доставка готових страв',
   description: 'Смачна їжа за 30 хвилин! Гриль, піца, бургери, паста та багато іншого.',
   keywords: 'доставка їжі, YumYum, піца, бургери, гриль, паста, десерти',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({

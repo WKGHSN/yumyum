@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useAppSelector, useAppDispatch } from '@/lib/redux/hooks';
 import { addOrder } from '@/lib/redux/authSlice';
 import { clearCart } from '@/lib/redux/cartSlice';
-import { X, CreditCard, Smartphone, Wallet } from 'lucide-react';
+import { X, Wallet, CreditCard } from 'lucide-react';
 import { Order } from '@/types';
 
 interface CheckoutFormProps {
@@ -25,13 +25,20 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
     comment: '',
   });
 
-  const [paymentMethod, setPaymentMethod] = useState<'google_pay' | 'apple_pay' | 'cash_on_delivery'>('cash_on_delivery');
+  const [paymentMethod, setPaymentMethod] = useState<'cash_on_delivery' | 'card_on_delivery'>('cash_on_delivery');
+  const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
   const [isProcessing, setIsProcessing] = useState(false);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validate form
+    if (!validateForm()) {
+      return;
+    }
+    
     setIsProcessing(true);
 
     // Симуляція обробки замовлення
@@ -51,16 +58,86 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
       dispatch(clearCart());
       
       setIsProcessing(false);
-      alert('✅ Замовлення успішно оформлено! Очікуйте дзвінка від менеджера.');
+      
+      // Show success popup instead of alert
+      const successPopup = document.createElement('div');
+      successPopup.className = 'fixed top-24 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-2xl z-[100] animate-slideUp p-6 max-w-md mx-4';
+      successPopup.innerHTML = `
+        <div class="text-center">
+          <div class="text-6xl mb-4">✅</div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-2">Замовлення підтверджено!</h3>
+          <p class="text-gray-600 mb-4">Очікуйте дзвінка від менеджера для уточнення деталей доставки.</p>
+          <div class="bg-primary-50 rounded-xl p-4 mb-4">
+            <p class="text-sm text-gray-700"><strong>Номер замовлення:</strong> #${order.id.slice(-6)}</p>
+            <p class="text-sm text-gray-700"><strong>Сума:</strong> ${totalAmount} ₴</p>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(successPopup);
+      
+      setTimeout(() => {
+        successPopup.remove();
+      }, 5000);
+      
       onClose();
     }, 1500);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    
+    // Validate phone - only numbers
+    if (name === 'phone') {
+      const numbersOnly = value.replace(/[^0-9+]/g, '');
+      setFormData({
+        ...formData,
+        [name]: numbersOnly,
+      });
+      if (errors.phone) {
+        setErrors({ ...errors, phone: undefined });
+      }
+      return;
+    }
+    
+    // Validate email
+    if (name === 'email') {
+      setFormData({
+        ...formData,
+        [name]: value,
+      });
+      if (value && errors.email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailRegex.test(value)) {
+          setErrors({ ...errors, email: undefined });
+        }
+      }
+      return;
+    }
+    
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
+  };
+
+  const validateForm = (): boolean => {
+    const newErrors: { email?: string; phone?: string } = {};
+    
+    // Validate email if provided
+    if (formData.email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        newErrors.email = 'Введіть коректний email';
+      }
+    }
+    
+    // Validate phone
+    if (!formData.phone || formData.phone.length < 10) {
+      newErrors.phone = 'Введіть коректний номер телефону';
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   return (
@@ -108,23 +185,33 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
                   value={formData.phone}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                    errors.phone ? 'border-red-500' : 'border-gray-300'
+                  }`}
                   placeholder="+380 XX XXX XX XX"
                 />
+                {errors.phone && (
+                  <p className="mt-1 text-sm text-red-500">{errors.phone}</p>
+                )}
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email
+                  Email (необов&apos;язково)
                 </label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all ${
+                    errors.email ? 'border-red-500' : 'border-gray-300'
+                  }`}
                   placeholder="your@email.com"
                 />
+                {errors.email && (
+                  <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                )}
               </div>
             </div>
           </div>
@@ -161,61 +248,40 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
           {/* Спосіб оплати */}
           <div>
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Спосіб оплати</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              {/* Google Pay */}
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('google_pay')}
-                className={`p-4 border-2 rounded-xl flex flex-col items-center gap-2 transition-all ${
-                  paymentMethod === 'google_pay'
-                    ? 'border-primary-500 bg-primary-50'
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                <Smartphone className="w-8 h-8 text-gray-700" />
-                <span className="font-medium text-sm">Google Pay</span>
-                <span className="text-xs text-gray-500">(Доступно)</span>
-              </button>
-
-              {/* Apple Pay */}
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('apple_pay')}
-                className={`p-4 border-2 rounded-xl flex flex-col items-center gap-2 transition-all ${
-                  paymentMethod === 'apple_pay'
-                    ? 'border-primary-500 bg-primary-50'
-                    : 'border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                <CreditCard className="w-8 h-8 text-gray-700" />
-                <span className="font-medium text-sm">Apple Pay</span>
-                <span className="text-xs text-gray-500">(Доступно)</span>
-              </button>
-
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Готівка */}
               <button
                 type="button"
                 onClick={() => setPaymentMethod('cash_on_delivery')}
-                className={`p-4 border-2 rounded-xl flex flex-col items-center gap-2 transition-all ${
+                className={`p-5 border-2 rounded-xl flex flex-col items-center gap-3 transition-all ${
                   paymentMethod === 'cash_on_delivery'
-                    ? 'border-primary-500 bg-primary-50'
+                    ? 'border-primary-500 bg-primary-50 shadow-lg'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
-                <Wallet className="w-8 h-8 text-gray-700" />
-                <span className="font-medium text-sm">Готівка</span>
-                <span className="text-xs text-gray-500">(При отриманні)</span>
+                <Wallet className="w-10 h-10 text-gray-700" />
+                <div className="text-center">
+                  <span className="font-semibold text-base block">Готівка</span>
+                  <span className="text-xs text-gray-500">При отриманні</span>
+                </div>
               </button>
-            </div>
 
-            {/* Інструкції з підключення платіжних систем */}
-            <div className="mt-4 p-4 bg-blue-50 rounded-xl text-sm text-gray-700">
-              <p className="font-semibold mb-2">💡 Підключення платіжних систем:</p>
-              <ul className="space-y-1 text-xs">
-                <li>• <strong>Google Pay:</strong> Використайте Google Pay API з merchant ID</li>
-                <li>• <strong>Apple Pay:</strong> Зареєструйте Merchant ID в Apple Developer</li>
-                <li>• Додайте відповідні скрипти та обробники подій</li>
-              </ul>
+              {/* Картка кур'єру */}
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('card_on_delivery')}
+                className={`p-5 border-2 rounded-xl flex flex-col items-center gap-3 transition-all ${
+                  paymentMethod === 'card_on_delivery'
+                    ? 'border-primary-500 bg-primary-50 shadow-lg'
+                    : 'border-gray-200 hover:border-gray-300'
+                }`}
+              >
+                <CreditCard className="w-10 h-10 text-gray-700" />
+                <div className="text-center">
+                  <span className="font-semibold text-base block">Картка кур&apos;єру</span>
+                  <span className="text-xs text-gray-500">При отриманні</span>
+                </div>
+              </button>
             </div>
           </div>
 
