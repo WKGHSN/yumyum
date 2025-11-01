@@ -39,7 +39,7 @@ export default function UserProfile({ isOpen, onClose }: UserProfileProps) {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Симуляція входу (в реальному проєкті - API запит)
+    // Симуляція входу
     const newUser = {
       id: Date.now().toString(),
       email: loginForm.email,

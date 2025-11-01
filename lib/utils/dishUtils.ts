@@ -24,7 +24,7 @@ export const getDishById = (id: number): Dish | undefined => {
   return allDishes.find(dish => dish.id === id);
 };
 
-// Типова вага для страв (в грамах)
+// Вага для страв (в грамах)
 const getDefaultWeight = (id: number): number => {
   const weightMap: Record<number, number> = {
     1: 450, 2: 400, 3: 350, // Гриль
@@ -38,7 +38,7 @@ const getDefaultWeight = (id: number): number => {
   return weightMap[id] || 300;
 };
 
-// Типові інгредієнти для страв
+// Інгредієнти для страв
 const getDefaultIngredients = (id: number): string[] => {
   const ingredientsMap: Record<number, string[]> = {
     1: ['М\'ясо', 'Цукіні', 'Баклажан', 'Перець', 'Соус BBQ'],
@@ -50,7 +50,7 @@ const getDefaultIngredients = (id: number): string[] => {
     7: ['Тісто', 'Соус томатний', 'Сир моцарела', 'Три види перцю'],
     8: ['Тісто', 'Соус томатний', 'Сир моцарела', 'Салямі пепероні'],
     9: ['Тісто', 'Соус томатний', 'Сир моцарела', 'М\'ясне асорті'],
-    10: ['Молоко', 'Ягоди', 'Морозиво', 'Сироп'],
+    10: ['Апельсин', 'Ягоди', 'М\'ята', 'Сироп'],
     11: ['Секретний рецепт від шефа'],
     12: ['Лимонад', 'Сироп', 'Лід', 'М\'ята'],
     13: ['Салат Ромен', 'Курка', 'Пармезан', 'Соус Цезар', 'Грінки'],

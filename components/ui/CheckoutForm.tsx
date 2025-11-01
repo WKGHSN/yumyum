@@ -59,7 +59,6 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
       
       setIsProcessing(false);
       
-      // Show success popup instead of alert
       const successPopup = document.createElement('div');
       successPopup.className = 'fixed top-24 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-2xl z-[100] animate-slideUp p-6 max-w-md mx-4';
       successPopup.innerHTML = `
@@ -266,7 +265,7 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
                 </div>
               </button>
 
-              {/* Картка кур'єру */}
+              {/* Картка */}
               <button
                 type="button"
                 onClick={() => setPaymentMethod('card_on_delivery')}
@@ -278,7 +277,7 @@ export default function CheckoutForm({ isOpen, onClose }: CheckoutFormProps) {
               >
                 <CreditCard className="w-10 h-10 text-gray-700" />
                 <div className="text-center">
-                  <span className="font-semibold text-base block">Картка кур&apos;єру</span>
+                  <span className="font-semibold text-base block">Картка</span>
                   <span className="text-xs text-gray-500">При отриманні</span>
                 </div>
               </button>

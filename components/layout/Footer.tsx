@@ -21,7 +21,7 @@ export default function Footer() {
               <li>📍 м. Київ, вул. Смачна, 123</li>
               <li>📞 +380 XX XXX XX XX</li>
               <li>✉️ info@yumyum.ua</li>
-              <li>🕐 Пн-Нд: 10:00 - 23:00</li>
+              <li>🕐 Пн-Нд: 10:00 - 20:00</li>
             </ul>
           </div>
 
@@ -66,7 +66,7 @@ export default function Footer() {
             ❤️ Зроблено з любов&apos;ю для гурманів
           </p>
           <p className="text-sm">
-            © 2024 YumYum. Всі права захищені.
+            © 2025 YumYum. Всі права захищені.
           </p>
         </div>
       </div>

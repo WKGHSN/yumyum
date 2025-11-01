@@ -1,5 +1,5 @@
 
-// app.js - simple static site logic: products, cart, auth, modals, fake AI
+// app.js - логіка сайту: продукти, кошик, аут
 let products = []; 
 function getImgPath(p){ const jpg = `images/products/${p.id}.jpg`; const png = `images/products/${p.id}.png`; return {prefer: jpg, fallback: p.img, pngFallback: png}; }
 fetch('products.json').then(r=>r.json()).then(data=>{
@@ -29,7 +29,7 @@ function renderProducts(){
     `;
     container.appendChild(div);
   });
-  // attach open handlers
+  
   els('.btnOpen').forEach(btn=>{
     btn.addEventListener('click', ()=> openProduct(+btn.dataset.id));
   });
@@ -61,7 +61,7 @@ function openProduct(id){
 function showModal(sel){ el(sel).style.display = 'flex'; }
 function closeModal(sel){ el(sel).style.display = 'none'; }
 
-// cart (localStorage)
+// Кошик (localStorage)
 function getCart(){ return JSON.parse(localStorage.getItem('cart')||'[]'); }
 function saveCart(c){ localStorage.setItem('cart', JSON.stringify(c)); updateCartCount(); }
 function addToCart(id, qty=1){
@@ -83,7 +83,7 @@ el('#addToCart').addEventListener('click', (e)=>{
   closeModal('#productModal');
 });
 
-// Cart modal
+// Кошик
 el('#cartBtn').addEventListener('click', ()=> {
   renderCart();
   showModal('#cartModal');
@@ -216,16 +216,16 @@ el('#aiForm').addEventListener('submit', (e)=>{
   el('#aiInput').value = '';
 });
 
-// small interactions
+
 el('#menuBtn').addEventListener('click', ()=> window.scrollTo({top:600, behavior:'smooth'}));
 el('#toMenu').addEventListener('click', ()=> window.scrollTo({top:600, behavior:'smooth'}));
 
-// close modals when clicking outside content
+
 document.querySelectorAll('.modal').forEach(m=>{
   m.addEventListener('click', (e)=>{ if(e.target === m) m.style.display='none'; });
 });
 
-// Orders export and management
+
 el('#exportOrders').addEventListener('click', ()=>{
   const orders = JSON.parse(localStorage.getItem('yum_orders')||'[]');
   if(!orders.length){ alert('Немає збережених замовлень'); return; }
